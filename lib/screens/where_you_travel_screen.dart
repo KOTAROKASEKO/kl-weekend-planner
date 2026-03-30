@@ -286,7 +286,7 @@ class _WhereYouTravelScreenState extends State<WhereYouTravelScreen> {
     buf.writeln();
     buf.write(shareDestinationDeepLink(objectId));
     buf.writeln();
-    buf.write('Make Travelで開く（アプリをインストールしている場合）');
+    buf.write('上のリンクをタップ（ブラウザが開いたら「Open in app」）');
     return buf.toString();
   }
 

@@ -1,17 +1,43 @@
-/// Custom URL scheme for opening a shared destination in-app (not Google Maps).
+/// Share links use Firebase Hosting (tappable https:// in chat apps).
+/// In-app / fallback: `maketravel://destination/<objectID>` (Algolia `objectID`).
 ///
-/// Format: `maketravel://destination/<objectID>` (Algolia `objectID`).
+/// Hosting serves `/destination/<id>` and redirects to the custom scheme for the app.
 const String kAppDestinationScheme = 'maketravel';
 const String kAppDestinationHost = 'destination';
 
+/// Production host for [shareDestinationDeepLink] (no scheme, no path).
+const String kDestinationShareHost =
+    'kl-weekend-planner--ichinoyu.us-east4.hosted.app';
+
+String get kDestinationShareBaseUrl => 'https://$kDestinationShareHost';
+
+/// Public URL shared in chat (https — linkifies in most apps).
 String shareDestinationDeepLink(String objectId) {
   final id = objectId.trim();
+  if (id.isEmpty) return kDestinationShareBaseUrl;
   final encoded = Uri.encodeComponent(id);
-  return '$kAppDestinationScheme://$kAppDestinationHost/$encoded';
+  return '$kDestinationShareBaseUrl/destination/$encoded';
 }
 
-/// Returns Algolia object id from app link, or null if not a destination link.
+bool _isDestinationShareHost(String host) {
+  const fromEnv = String.fromEnvironment('DESTINATION_SHARE_HOST', defaultValue: '');
+  if (fromEnv.trim().isNotEmpty) {
+    return host == fromEnv.trim();
+  }
+  return host == kDestinationShareHost;
+}
+
+/// Resolves Algolia object id from app / web share URL.
 String? parseDestinationObjectId(Uri uri) {
+  // https://…/destination/<objectID> (Firebase Hosting)
+  if (uri.scheme == 'https' || uri.scheme == 'http') {
+    if (_isDestinationShareHost(uri.host)) {
+      if (uri.pathSegments.length >= 2 && uri.pathSegments.first == 'destination') {
+        return Uri.decodeComponent(uri.pathSegments[1]);
+      }
+    }
+  }
+
   if (uri.scheme != kAppDestinationScheme) return null;
 
   final q =

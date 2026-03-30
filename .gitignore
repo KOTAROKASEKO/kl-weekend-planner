@@ -87,6 +87,9 @@ app.*.map.json
 /functions/.runtimeconfig.json
 /functions/node_modules/
 
+# Root Node (Firebase App Hosting: server.js + public/)
+/node_modules/
+
 # Firebase CLI cache
 .firebase/
 

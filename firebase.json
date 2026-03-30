@@ -31,6 +31,10 @@
     ],
     "rewrites": [
       {
+        "source": "/destination/**",
+        "destination": "/destination.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

@@ -1,0 +1,16 @@
+{
+  "name": "make-travel-apphosting",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "server.js",
+  "scripts": {
+    "build": "node -e \"require('fs').accessSync(require('path').join(__dirname,'public')); console.log('ok')\"",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
