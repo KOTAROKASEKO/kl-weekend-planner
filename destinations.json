@@ -1,0 +1,342 @@
+[
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1596422846543-75c6fc18a593?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/Yf7G6iZ9Y7n3v7Y7A",
+    "latitude": 2.9474,
+    "name": "Broga Hill (Bukit Broga)",
+    "description": "KLから：約1時間（車）\n⛰ セランゴールで最も有名な日の出スポット。初心者でも登りやすく、頂上からのパノラマビューは圧巻！下山後の焼魚ランチも定番。",
+    "transportTags": [
+      "往路: 車 / Grab",
+      "復路: 車 / Grab"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.9008,
+    "createdAt": 1774692095892,
+    "path": "destinations/broga_hill_011",
+    "tags": [
+      "ハイキング",
+      "日の出",
+      "絶景",
+      "初心者向け",
+      "人気スポット"
+    ],
+    "tags_en": [
+      "Hiking",
+      "Sunrise",
+      "Viewpoint",
+      "Beginner Friendly",
+      "Popular Spot"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689393
+    },
+    "objectID": "broga_hill_011"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1621359405423-f227787f0553?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7B",
+    "latitude": 3.6015,
+    "name": "Chiling Waterfalls",
+    "description": "KLから：約1.5時間（車）\n💦 セランゴールで最も美しいと言われる滝。川を数回渡るアドベンチャーな道のりの先に、巨大な滝が現れます！（金・土・日のみ開園）",
+    "transportTags": [
+      "往路: 車",
+      "復路: 車"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.7351,
+    "createdAt": 1774692095893,
+    "path": "destinations/chiling_waterfall_012",
+    "tags": [
+      "滝",
+      "冒険",
+      "自然",
+      "川",
+      "人気"
+    ],
+    "tags_en": [
+      "Waterfall",
+      "Adventure",
+      "Nature",
+      "River",
+      "Popular"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689394
+    },
+    "objectID": "chiling_waterfall_012"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.3015,
+    "name": "Kanching Eco Forest Park",
+    "description": "KLから：約30分（車）\n🌊 全7層の滝が連なる森林公園。上に行くほど人が少なく、透明度の高い天然プールを楽しめます。週末のピクニックに最適。",
+    "transportTags": [
+      "往路: 車 / Grab",
+      "復路: 車 / Grab"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.6186,
+    "createdAt": 1774692095894,
+    "path": "destinations/kanching_waterfall_013",
+    "tags": [
+      "滝",
+      "自然",
+      "家族向け",
+      "ピクニック",
+      "近場"
+    ],
+    "tags_en": [
+      "Waterfall",
+      "Nature",
+      "Family Friendly",
+      "Picnic",
+      "Nearby"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689395
+    },
+    "objectID": "kanching_waterfall_013"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1616194474627-7e6122704043?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7D",
+    "latitude": 3.1072,
+    "name": "Bukit Gasing Forest Reserve",
+    "description": "KLから：約15分（車）\n🌿 PJとKLの境界にある都会のオアシス。吊り橋や急勾配の「Killer Steps」など、短時間で本格的なハイキングが楽しめます。",
+    "transportTags": [
+      "往路: 車 / Grab / 電車",
+      "復路: 車 / Grab / 電車"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.6543,
+    "createdAt": 1774692095895,
+    "path": "destinations/bukit_gasing_014",
+    "tags": [
+      "ハイキング",
+      "自然",
+      "都会",
+      "吊り橋",
+      "初心者向け"
+    ],
+    "tags_en": [
+      "Hiking",
+      "Nature",
+      "City View",
+      "Suspension Bridge",
+      "Beginner Friendly"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689396
+    },
+    "objectID": "bukit_gasing_014"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7E",
+    "latitude": 3.2166,
+    "name": "Gunung Nuang (Pangsoon)",
+    "description": "KLから：約1時間（車）\n🧗 セランゴール州最高峰。体力自慢のハイカーが集まる本格的な山。頂上まで行かなくても、麓の川沿いでBBQを楽しむグループも多いです。",
+    "transportTags": [
+      "往路: 車",
+      "復路: 車"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.8833,
+    "createdAt": 1774692095896,
+    "path": "destinations/gunung_nuang_015",
+    "tags": [
+      "本格登山",
+      "自然",
+      "最高峰",
+      "修行",
+      "川"
+    ],
+    "tags_en": [
+      "Mountain Climbing",
+      "Nature",
+      "Highest Peak",
+      "Challenging",
+      "River"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689397
+    },
+    "objectID": "gunung_nuang_015"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7F",
+    "latitude": 3.2084,
+    "name": "Sungai Congkak Eco Park",
+    "description": "KLから：約1時間（車）\n🛶 家族連れに大人気の川遊びスポット。浅瀬が多く、子供連れでも安心して水遊びやBBQを楽しめる。癒し度満点！",
+    "transportTags": [
+      "往路: 車",
+      "復路: 車"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.8436,
+    "createdAt": 1774692095897,
+    "path": "destinations/sungai_congkak_016",
+    "tags": [
+      "川",
+      "家族向け",
+      "ピクニック",
+      "自然",
+      "BBQ"
+    ],
+    "tags_en": [
+      "River",
+      "Family Friendly",
+      "Picnic",
+      "Nature",
+      "BBQ"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689398
+    },
+    "objectID": "sungai_congkak_016"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1590333746438-28345383f6f1?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7G",
+    "latitude": 3.2381,
+    "name": "Lepoh Waterfall",
+    "description": "KLから：約1.5時間（車）\n🥾 フルランガットにある「隠れた名瀑」。約2時間のトレッキングの先にある滝は、天然のスライダーも楽しめます。静かに自然を堪能したい人向け。",
+    "transportTags": [
+      "往路: 車",
+      "復路: 車"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.8651,
+    "createdAt": 1774692095898,
+    "path": "destinations/lepoh_waterfall_017",
+    "tags": [
+      "滝",
+      "隠れ家",
+      "トレッキング",
+      "自然",
+      "秘境"
+    ],
+    "tags_en": [
+      "Waterfall",
+      "Hidden Gem",
+      "Trekking",
+      "Nature",
+      "Unexplored"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689399
+    },
+    "objectID": "lepoh_waterfall_017"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7H",
+    "latitude": 3.3429,
+    "name": "Bukit Melawati",
+    "description": "KLから：約1時間（車）\n🐒 歴史ある砦が残る丘。シルバーリーフモンキーと触れ合えるほか、マラッカ海峡を一望できる夕日の名所でもあります。",
+    "transportTags": [
+      "往路: 車 / Grab",
+      "復路: 車 / Grab"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.2501,
+    "createdAt": 1774692095899,
+    "path": "destinations/bukit_melawati_018",
+    "tags": [
+      "歴史",
+      "野生動物",
+      "夕日",
+      "絶景",
+      "観光"
+    ],
+    "tags_en": [
+      "History",
+      "Wildlife",
+      "Sunset",
+      "Viewpoint",
+      "Sightseeing"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689400
+    },
+    "objectID": "bukit_melawati_018"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1621236304191-b5074872c500?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7I",
+    "latitude": 3.3283,
+    "name": "Taman Rimba Komanwel",
+    "description": "KLから：約45分（車）\n🏕 ラワンにある広大な森林公園。キャンプ場やジャングルトレッキングが充実。初心者でも手軽に「深い森」を体験できます。",
+    "transportTags": [
+      "往路: 車 / Grab",
+      "復路: 車 / Grab"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.6215,
+    "createdAt": 1774692095900,
+    "path": "destinations/rimba_komanwel_019",
+    "tags": [
+      "キャンプ",
+      "自然",
+      "森林浴",
+      "トレッキング",
+      "初心者向け"
+    ],
+    "tags_en": [
+      "Camping",
+      "Nature",
+      "Forest Bathing",
+      "Trekking",
+      "Beginner Friendly"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689401
+    },
+    "objectID": "rimba_komanwel_019"
+  },
+  {
+    "photoUrl": "https://images.unsplash.com/photo-1623126435978-f7b539a2b535?q=80&w=2532&auto=format&fit=crop",
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7J",
+    "latitude": 3.1254,
+    "name": "Saga Hill (Bukit Saga)",
+    "description": "KLから：約20分（車）\n🌳 地元のハイカーに愛される山。かなり急な斜面もありますが、頂上には手作りのハンモックや休憩所があり、独特のアットホームな雰囲気。",
+    "transportTags": [
+      "往路: 車 / Grab",
+      "復路: 車 / Grab"
+    ],
+    "source": "where_you_travel_sheet",
+    "longitude": 101.7854,
+    "createdAt": 1774692095901,
+    "path": "destinations/saga_hill_020",
+    "tags": [
+      "ハイキング",
+      "自然",
+      "ローカル",
+      "運動",
+      "隠れ家"
+    ],
+    "tags_en": [
+      "Hiking",
+      "Nature",
+      "Local Favorite",
+      "Exercise",
+      "Hidden Gem"
+    ],
+    "lastmodified": {
+      "_operation": "IncrementSet",
+      "value": 1774707689402
+    },
+    "objectID": "saga_hill_020"
+  }
+]

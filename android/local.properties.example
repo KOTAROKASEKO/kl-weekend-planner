@@ -1,0 +1,4 @@
+## Copy to android/local.properties and fill values used on your machine.
+## Existing Flutter/SDK lines are managed by Flutter tools.
+## Get a key from Google Cloud Console (Maps SDK for Android).
+MAPS_API_KEY=YOUR_ANDROID_MAPS_API_KEY
