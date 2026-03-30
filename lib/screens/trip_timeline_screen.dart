@@ -83,13 +83,47 @@ TimeOfDay? _from24h(String? raw) {
   return TimeOfDay(hour: h, minute: m);
 }
 
-/// Opens Maps on the **next** stop only (search), so a vague previous label
-/// does not skew routing.
 Uri _googleMapsSearchUri({required String query}) {
   return Uri.https('www.google.com', '/maps/search/', {
     'api': '1',
     'query': query,
   });
+}
+
+/// Google Maps [travelmode] for /maps/dir/
+String _mapsTravelMode(TransportMode? mode) {
+  return switch (mode) {
+    TransportMode.grab || TransportMode.car => 'driving',
+    TransportMode.train => 'transit',
+    TransportMode.walk => 'walking',
+    TransportMode.bicycle => 'bicycling',
+    null => 'driving',
+  };
+}
+
+/// Directions between two stops (uses leg transport when set).
+Uri _googleMapsLegUri({
+  required String fromStop,
+  required String toStop,
+  TransportMode? legMode,
+}) {
+  final o = fromStop.trim();
+  final d = toStop.trim();
+  if (o.isNotEmpty && d.isNotEmpty) {
+    return Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'origin': o,
+      'destination': d,
+      'travelmode': _mapsTravelMode(legMode),
+    });
+  }
+  if (d.isNotEmpty) {
+    return _googleMapsSearchUri(query: d);
+  }
+  if (o.isNotEmpty) {
+    return _googleMapsSearchUri(query: o);
+  }
+  return _googleMapsSearchUri(query: 'Malaysia');
 }
 
 Future<void> _launchGoogleMapsUri(Uri uri) async {
@@ -128,6 +162,7 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
   final Set<int> _suggestingStops = {};
   /// Tap-to-edit on a filled place: mount TextField before focus (see [manualEditing]).
   final Set<int> _manualHeaderEditPending = {};
+  bool _savingTrip = false;
 
   FocusNode _createPlaceFocusNode() {
     final node = FocusNode();
@@ -309,6 +344,19 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
     });
   }
 
+  /// Opens Google Maps directions for the leg from [legIndex] → [legIndex + 1].
+  void _openLegInMaps(int legIndex) {
+    if (legIndex < 0 || legIndex + 1 >= _placeControllers.length) return;
+    final from = _placeControllers[legIndex].text.trim();
+    final to = _placeControllers[legIndex + 1].text.trim();
+    final legMode = legIndex < _legModes.length ? _legModes[legIndex] : null;
+    unawaited(
+      _launchGoogleMapsUri(
+        _googleMapsLegUri(fromStop: from, toStop: to, legMode: legMode),
+      ),
+    );
+  }
+
   /// Calls deployed [chatDestinationAssistant] and returns summary text + place cards.
   Future<({String fullText, List<DestinationPlaceSuggestion> places})>
       _fetchAiSuggestions(
@@ -420,18 +468,37 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
         out.add(
           _LegConnector(
             colorScheme: colorScheme,
-            onAddStop: () => _insertStopAt(i + 1),
+            onAddPressed: () => _insertStopAt(i + 1),
+            previousStopName: _placeControllers[i].text.trim(),
             nextStopName: _placeControllers[i + 1].text.trim(),
-            onOpenMaps: () {
-              final q = _placeControllers[i + 1].text.trim();
-              if (q.isEmpty) return;
-              unawaited(
-                _launchGoogleMapsUri(_googleMapsSearchUri(query: q)),
-              );
-            },
+            onOpenMaps: () => _openLegInMaps(i),
           ),
         );
       }
+    }
+
+    out.add(
+      _LegConnector(
+        colorScheme: colorScheme,
+        onAddPressed: _addStop,
+        previousStopName: '',
+        nextStopName: '',
+      ),
+    );
+
+    if (_placeControllers.length > 2) {
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 8),
+          child: Center(
+            child: TextButton.icon(
+              onPressed: _removeLastStop,
+              icon: const Icon(Icons.remove_circle_outline, size: 20),
+              label: const Text('Remove last stop'),
+            ),
+          ),
+        ),
+      );
     }
 
     return out;
@@ -789,6 +856,8 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
   }
 
   Future<void> _finish() async {
+    if (_savingTrip) return;
+
     final places = _placeControllers.map((c) => c.text.trim()).toList();
     if (places.any((p) => p.isEmpty)) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -796,6 +865,8 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
       );
       return;
     }
+
+    setState(() => _savingTrip = true);
 
     final title = places.length >= 2
         ? '${places.first} → ${places.last}'
@@ -838,31 +909,70 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
       legLeaveAt24h: _legLeaveAt.map((t) => t == null ? null : _to24h(t)).toList(),
     );
 
-    try {
-      await _saveTripToFirestore(trip);
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Failed to save trip to Firestore. Please try again.'),
-        ),
-      );
+    if (!mounted) {
+      setState(() => _savingTrip = false);
       return;
     }
 
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return PopScope(
+          canPop: false,
+          child: Center(
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(28),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const CircularProgressIndicator(),
+                    const SizedBox(height: 20),
+                    Text(
+                      'Saving trip…',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Firestore save and AI memo run together.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
     try {
-      final advice = await _fetchTripSaveAdvice(
+      final transportModes = _legModes
+          .whereType<TransportMode>()
+          .map((mode) => mode.label)
+          .toList();
+
+      final saveFuture = _saveTripToFirestore(trip);
+      final adviceFuture = _fetchTripSaveAdvice(
         stops: places,
-        transportModes: _legModes
-            .whereType<TransportMode>()
-            .map((mode) => mode.label)
-            .toList(),
-      );
-      if (mounted) {
+        transportModes: transportModes,
+      ).catchError((Object e, StackTrace st) => '');
+
+      await saveFuture;
+      final advice = await adviceFuture;
+
+      if (!mounted) return;
+      Navigator.of(context).pop();
+
+      if (advice.isNotEmpty) {
         await _showTripAdviceDialog(advice);
-      }
-    } catch (_) {
-      if (mounted) {
+      } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
@@ -871,17 +981,29 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
           ),
         );
       }
+    } catch (_) {
+      if (mounted) {
+        Navigator.of(context).pop();
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Failed to save trip to Firestore. Please try again.'),
+          ),
+        );
+      }
+      return;
+    } finally {
+      if (mounted) {
+        setState(() => _savingTrip = false);
+      }
     }
 
     if (!mounted) return;
     Navigator.of(context).pop(trip);
   }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -894,45 +1016,23 @@ class _TripTimelineScreenState extends State<TripTimelineScreen> {
         backgroundColor: colorScheme.inversePrimary,
         actions: [
           TextButton(
-            onPressed: _finish,
-            child: const Text('Save'),
+            onPressed: _savingTrip ? null : _finish,
+            child: _savingTrip
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Save'),
           ),
         ],
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
           children: [
             ..._buildTimelineChildren(theme, colorScheme),
           ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Row(
-            children: [
-              if (_placeControllers.length > 2)
-                TextButton.icon(
-                  onPressed: _removeLastStop,
-                  icon: const Icon(Icons.remove_circle_outline),
-                  label: const Text('Remove last stop'),
-                ),
-              const Spacer(),
-              FilledButton.tonalIcon(
-                onPressed: _addStop,
-                icon: const Icon(Icons.add),
-                label: const Text('Add stop'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(150, 52),
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-                  textStyle: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -1136,21 +1236,25 @@ class _AiConsultationSheetState extends State<_AiConsultationSheet> {
 class _LegConnector extends StatelessWidget {
   const _LegConnector({
     required this.colorScheme,
-    required this.onAddStop,
+    required this.onAddPressed,
+    required this.previousStopName,
     required this.nextStopName,
-    required this.onOpenMaps,
+    this.onOpenMaps,
   });
 
   final ColorScheme colorScheme;
-  final VoidCallback onAddStop;
-  /// The following destination (shown on Maps via search).
+  final VoidCallback onAddPressed;
+  /// Stops above / below this connector (for showing the route chip).
+  final String previousStopName;
   final String nextStopName;
-  final VoidCallback onOpenMaps;
+  final VoidCallback? onOpenMaps;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final canMaps = nextStopName.isNotEmpty;
+    final canMaps = onOpenMaps != null &&
+        (previousStopName.trim().isNotEmpty ||
+            nextStopName.trim().isNotEmpty);
     const stackH = 42.0;
     const fab = 24.0;
 
@@ -1185,7 +1289,7 @@ class _LegConnector extends StatelessWidget {
                   height: fab,
                   child: FloatingActionButton.small(
                     heroTag: null,
-                    onPressed: onAddStop,
+                    onPressed: onAddPressed,
                     elevation: 0,
                     child: const Icon(Icons.add, size: 16),
                   ),
@@ -1210,13 +1314,13 @@ class _LegConnector extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.map_outlined,
+                                  Icons.directions_outlined,
                                   size: 18,
                                   color: colorScheme.primary,
                                 ),
                                 const SizedBox(width: 4),
                                 Text(
-                                  'map',
+                                  'route',
                                   style: theme.textTheme.labelLarge?.copyWith(
                                     color: colorScheme.primary,
                                     fontWeight: FontWeight.w500,

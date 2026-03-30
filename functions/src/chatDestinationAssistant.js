@@ -7,6 +7,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const { GEMINI_API_KEY } = require("./config");
 const { safeJsonParse } = require("./utils/json");
 const { filterOutKnownPlaces } = require("./utils/placeFilters");
+const { enrichPlacesWithPhotos } = require("./utils/placesPhoto");
 const {
   googleSearchGroundingTools,
   logGeminiPrompt,
@@ -98,7 +99,6 @@ const chatDestinationAssistant = onCall(async (request) => {
     tools: googleSearchGroundingTools,
     generationConfig: {
       temperature: 0.75,
-      responseMimeType: "application/json",
     },
   });
 
@@ -110,23 +110,19 @@ const chatDestinationAssistant = onCall(async (request) => {
 
   if (requestType === "destination_suggestions") {
     const fullPrompt = [
-      "You are a friendly Malaysia travel destination suggestion assistant.",
+      "You are a friendly Malaysia travel assistant!",
       "Generate destination candidates that are reasonably close to the previous destination.",
       transportMode
-        ? `The user will use ${transportMode}. Keep distance realistic for this mode.`
-        : "No transport mode selected. Assume practical weekend travel distance.",
-      `The current destination is: ${previousDestination || currentLocation || "Unknown"}.`,
+        ? `The user will use ${transportMode}. Keep distance realistic by this transportation.`
+        : "the user can use any transportation other than airplane",
+      `The current destination is: ${previousDestination || currentLocation || "KL"}.`,
       userPreference
-        ? `User preference: ${userPreference}.`
-        : "User preference: none.",
-      knownStops ? `Already planned stops: ${knownStops}.` : "",
+        ? `User request is : ${userPreference}.`
+        : "suggest me a popular spot",
+      knownStops ? `User plans to go to ${knownStops} next.` : "",
       "Return a JSON object ONLY with this shape:",
-      '{"places":[{"name":"string","description":"string (1-2 short sentences in English)","routeFromPrevious":"string"}]}',
-      "Names must be real places people can navigate to.",
-      "Descriptions: why visit / what makes it appealing with using some emojis so users will feel fun",
-      "For EACH place, routeFromPrevious is REQUIRED: concrete directions from the PREVIOUS stop (given above) to THIS place.",
-      "routeFromPrevious: 3-6 short lines in Japanese. Prefer public transit (train/bus/MRT) when realistic; otherwise say Grab/car/walk.",
-      "Include: lines to use, key station/stop names, rough time, and one tip (e.g. rush hour). Match the user's transport mode when possible.",
+      '{"places":[{"name":"string","description":"string (1-2 short sentences)","routeFromPrevious":"string"}]}',
+      "Descriptions: use some emojis so the user will feel fun and also talk in the language used in user's request. Don't forget to include something that user needs to know if any.",
       "You have Google Search grounding: use it when it helps (real place names, how to get there, rough times). You do not need perfect accuracy.",
     ]
       .filter(Boolean)
@@ -152,7 +148,8 @@ const chatDestinationAssistant = onCall(async (request) => {
       currentLocation,
       ...knownStops.split(",").map((s) => s.trim()).filter(Boolean),
     ];
-    const places = filterOutKnownPlaces(aiPlaces, knownNames);
+    let places = filterOutKnownPlaces(aiPlaces, knownNames);
+    places = await enrichPlacesWithPhotos(places);
     return {
       text: "",
       places,
@@ -165,7 +162,6 @@ const chatDestinationAssistant = onCall(async (request) => {
     tools: googleSearchGroundingTools,
     generationConfig: {
       temperature: 0.8,
-      responseMimeType: "application/json",
     },
   });
 
@@ -201,7 +197,8 @@ const chatDestinationAssistant = onCall(async (request) => {
   }
   const text = (parsed.text || "").toString().trim();
   const aiPlaces = Array.isArray(parsed.places) ? parsed.places : [];
-  const places = filterOutKnownPlaces(aiPlaces, [currentLocation]);
+  let places = filterOutKnownPlaces(aiPlaces, [currentLocation]);
+  places = await enrichPlacesWithPhotos(places);
   if (!text && (!places || !places.length)) {
     throw new HttpsError("internal", "empty structured response from model");
   }

@@ -64,7 +64,6 @@ async function generatePlanFeedbackText(stops, transportModes) {
     tools: googleSearchGroundingTools,
     generationConfig: {
       temperature: 0.85,
-      responseMimeType: "application/json",
     },
   });
 

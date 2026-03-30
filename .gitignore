@@ -84,6 +84,7 @@ app.*.map.json
 # Cloud Functions (secrets + deps)
 /functions/.env
 /functions/.env.*
+!/functions/.env.example
 /functions/.runtimeconfig.json
 /functions/node_modules/
 

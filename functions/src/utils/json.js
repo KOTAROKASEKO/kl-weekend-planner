@@ -9,7 +9,16 @@ function safeJsonParse(text) {
       t = t.slice(firstNl + 1, lastFence).trim();
     }
   }
-  return JSON.parse(t);
+  try {
+    return JSON.parse(t);
+  } catch (e) {
+    const start = t.indexOf("{");
+    const end = t.lastIndexOf("}");
+    if (start !== -1 && end > start) {
+      return JSON.parse(t.slice(start, end + 1));
+    }
+    throw e;
+  }
 }
 
 module.exports = { safeJsonParse };

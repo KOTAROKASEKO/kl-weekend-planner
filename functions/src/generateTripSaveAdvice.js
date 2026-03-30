@@ -55,7 +55,6 @@ const generateTripSaveAdvice = onCall(async (request) => {
     tools: googleSearchGroundingTools,
     generationConfig: {
       temperature: 0.7,
-      responseMimeType: "application/json",
     },
   });
 
