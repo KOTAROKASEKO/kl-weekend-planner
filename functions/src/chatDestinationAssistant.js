@@ -58,15 +58,18 @@ const chatDestinationAssistant = onCall(async (request) => {
         "Port Dickson",
       ];
       return {
+        header: "place",
         text: "",
         places: names.map((name) => ({
           name,
           description: "Set GEMINI_API_KEY for AI-generated descriptions.",
           routeFromPrevious: "",
         })),
+        activities: [],
       };
     }
     return {
+      header: "place",
       text:
         "## Destination ideas\n\n" +
         `Current location: **${currentLocation || "Unknown"}**\n\n` +
@@ -89,6 +92,7 @@ const chatDestinationAssistant = onCall(async (request) => {
           description: "Food, traditional streets and museums.",
         },
       ],
+      activities: [],
     };
   }
 
@@ -111,7 +115,7 @@ const chatDestinationAssistant = onCall(async (request) => {
   if (requestType === "destination_suggestions") {
     const fullPrompt = [
       "You are a friendly Malaysia travel assistant!",
-      "Generate destination candidates that are reasonably close to the previous destination.",
+      "Decide whether the user wants place suggestions or activity suggestions.",
       transportMode
         ? `The user will use ${transportMode}. Keep distance realistic by this transportation.`
         : "the user can use any transportation other than airplane",
@@ -121,9 +125,11 @@ const chatDestinationAssistant = onCall(async (request) => {
         : "suggest me a popular spot",
       knownStops ? `User plans to go to ${knownStops} next.` : "",
       "Return a JSON object ONLY with this shape:",
-      '{"places":[{"name":"string","description":"string (1-2 short sentences)","routeFromPrevious":"string"}]}',
-      "Descriptions: use some emojis so the user will feel fun and also talk in the language used in user's request. Don't forget to include something that user needs to know if any.",
-      "You have Google Search grounding: use it when it helps (real place names, how to get there, rough times). You do not need perfect accuracy.",
+      '{"header":"place|activity","places":[{"name":"string","description":"string (1-2 short sentences)","routeFromPrevious":"string"}],"activities":[{"name":"string","description":"string (1-2 short sentences)","bestFor":"string","locationHint":"string"}]}',
+      'Rules: if user is asking places/destinations, set header to "place" and fill places (3-5 items), keep activities empty.',
+      'If user is asking things to do (e.g. fishing, scuba diving, hiking), set header to "activity" and fill with actually available service with price, service name(store name). Also keep places empty.',
+      "Descriptions: use some emojis so the user will feel fun and also talk in the language used in user's request. Include important tips when relevant.",
+      "You have Google Search grounding: use it when it helps (real place names, how to get there, rough times).",
     ]
       .filter(Boolean)
       .join("\n");
@@ -142,17 +148,24 @@ const chatDestinationAssistant = onCall(async (request) => {
       logger.error("destination_suggestions JSON parse failed", e);
       throw new HttpsError("internal", "invalid JSON from model");
     }
+    const header = parsed?.header === "activity" ? "activity" : "place";
     const aiPlaces = Array.isArray(parsed?.places) ? parsed.places : [];
-    const knownNames = [
-      previousDestination,
-      currentLocation,
-      ...knownStops.split(",").map((s) => s.trim()).filter(Boolean),
-    ];
-    let places = filterOutKnownPlaces(aiPlaces, knownNames);
-    places = await enrichPlacesWithPhotos(places);
+    const aiActivities = Array.isArray(parsed?.activities) ? parsed.activities : [];
+    let places = [];
+    if (header === "place") {
+      const knownNames = [
+        previousDestination,
+        currentLocation,
+        ...knownStops.split(",").map((s) => s.trim()).filter(Boolean),
+      ];
+      places = filterOutKnownPlaces(aiPlaces, knownNames);
+      places = await enrichPlacesWithPhotos(places);
+    }
     return {
+      header,
       text: "",
       places,
+      activities: header === "activity" ? aiActivities : [],
     };
   }
 

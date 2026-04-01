@@ -17,6 +17,7 @@ if (!admin.apps.length) {
   admin.initializeApp();
 }
 
+const USERS = "users";
 const TRIPS = "trips";
 
 function tripPlanFingerprint(data) {
@@ -97,10 +98,10 @@ async function generatePlanFeedbackText(stops, transportModes) {
   return text;
 }
 
-/** Runs when a trip document in `trips/{tripId}` is created or plan fields change. */
+/** Runs when a trip doc in `users/{uid}/trips/{tripId}` is created/updated. */
 const onTripPlanWritten = onDocumentWritten(
   {
-    document: `${TRIPS}/{tripId}`,
+    document: `${USERS}/{uid}/${TRIPS}/{tripId}`,
     region: "asia-northeast1",
   },
   async (event) => {
@@ -108,13 +109,14 @@ const onTripPlanWritten = onDocumentWritten(
       return;
     }
 
+    const uid = event.params.uid;
     const tripId = event.params.tripId;
     const after = event.data.after.exists ? event.data.after.data() : null;
     if (!after) return;
 
     const stops = stopsFromData(after);
     if (!stops.length) {
-      logger.info("onTripPlanWritten: no stops, skip", { tripId });
+      logger.info("onTripPlanWritten: no stops, skip", { uid, tripId });
       return;
     }
 
@@ -122,13 +124,19 @@ const onTripPlanWritten = onDocumentWritten(
 
     try {
       const text = await generatePlanFeedbackText(stops, transportModes);
-      await admin.firestore().collection(TRIPS).doc(tripId).update({
+      await admin
+        .firestore()
+        .collection(USERS)
+        .doc(uid)
+        .collection(TRIPS)
+        .doc(tripId)
+        .update({
         planFeedback: text,
         planFeedbackAt: admin.firestore.FieldValue.serverTimestamp(),
       });
-      logger.info("onTripPlanWritten: planFeedback written", { tripId });
+      logger.info("onTripPlanWritten: planFeedback written", { uid, tripId });
     } catch (e) {
-      logger.error("onTripPlanWritten failed", { tripId, err: e });
+      logger.error("onTripPlanWritten failed", { uid, tripId, err: e });
     }
   }
 );

@@ -1,4 +1,7 @@
 {
+  "firestore": {
+    "indexes": "firestore.indexes.json"
+  },
   "functions": {
     "source": "functions"
   },
@@ -33,6 +36,14 @@
       {
         "source": "/destination/**",
         "destination": "/destination.html"
+      },
+      {
+        "source": "/trip/**",
+        "destination": "/trip.html"
+      },
+      {
+        "source": "/trips/**",
+        "destination": "/trip.html"
       },
       {
         "source": "**",

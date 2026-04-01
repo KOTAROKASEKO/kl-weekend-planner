@@ -1,342 +1,162 @@
 [
   {
-    "photoUrl": "https://images.unsplash.com/photo-1596422846543-75c6fc18a593?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/Yf7G6iZ9Y7n3v7Y7A",
-    "latitude": 2.9474,
-    "name": "Broga Hill (Bukit Broga)",
-    "description": "KLから：約1時間（車）\n⛰ セランゴールで最も有名な日の出スポット。初心者でも登りやすく、頂上からのパノラマビューは圧巻！下山後の焼魚ランチも定番。",
-    "transportTags": [
-      "往路: 車 / Grab",
-      "復路: 車 / Grab"
-    ],
-    "source": "where_you_travel_sheet",
-    "longitude": 101.9008,
-    "createdAt": 1774692095892,
-    "path": "destinations/broga_hill_011",
-    "tags": [
-      "ハイキング",
-      "日の出",
-      "絶景",
-      "初心者向け",
-      "人気スポット"
-    ],
-    "tags_en": [
-      "Hiking",
-      "Sunrise",
-      "Viewpoint",
-      "Beginner Friendly",
-      "Popular Spot"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689393
-    },
-    "objectID": "broga_hill_011"
-  },
-  {
-    "photoUrl": "https://images.unsplash.com/photo-1621359405423-f227787f0553?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7B",
-    "latitude": 3.6015,
-    "name": "Chiling Waterfalls",
-    "description": "KLから：約1.5時間（車）\n💦 セランゴールで最も美しいと言われる滝。川を数回渡るアドベンチャーな道のりの先に、巨大な滝が現れます！（金・土・日のみ開園）",
-    "transportTags": [
-      "往路: 車",
-      "復路: 車"
-    ],
-    "source": "where_you_travel_sheet",
-    "longitude": 101.7351,
-    "createdAt": 1774692095893,
-    "path": "destinations/chiling_waterfall_012",
-    "tags": [
-      "滝",
-      "冒険",
-      "自然",
-      "川",
-      "人気"
-    ],
-    "tags_en": [
-      "Waterfall",
-      "Adventure",
-      "Nature",
-      "River",
-      "Popular"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689394
-    },
-    "objectID": "chiling_waterfall_012"
-  },
-  {
-    "photoUrl": "https://images.unsplash.com/photo-1542224566-6e85f2e6772f?q=80&w=2532&auto=format&fit=crop",
     "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
-    "latitude": 3.3015,
-    "name": "Kanching Eco Forest Park",
-    "description": "KLから：約30分（車）\n🌊 全7層の滝が連なる森林公園。上に行くほど人が少なく、透明度の高い天然プールを楽しめます。週末のピクニックに最適。",
-    "transportTags": [
-      "往路: 車 / Grab",
-      "復路: 車 / Grab"
-    ],
+    "latitude": 3.1556,
+    "name": "KLCC Park",
+    "description": "KL中心部：徒歩すぐ\n🏙️ ペトロナスツインタワーの足元に広がる象徴的な公園。夜の噴水ショー（レイク・シンフォニー）や、子供用の無料プール、ジョギングコースがあり、観光と休憩に最適です。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.6186,
+    "longitude": 101.7149,
     "createdAt": 1774692095894,
-    "path": "destinations/kanching_waterfall_013",
-    "tags": [
-      "滝",
-      "自然",
-      "家族向け",
-      "ピクニック",
-      "近場"
-    ],
-    "tags_en": [
-      "Waterfall",
-      "Nature",
-      "Family Friendly",
-      "Picnic",
-      "Nearby"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689395
-    },
-    "objectID": "kanching_waterfall_013"
+    "path": "destinations/klcc_park_022",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/KLCC-Park-800x450.webp",
+    "availableTransportation": ["publicTransportation", "grab", "car"],
+    "tags_en": ["Park", "City View", "Iconic", "Fountain", "Jogging", "Family Friendly"],
+    "tags": ["公園", "都会の景色", "象徴的", "噴水", "ジョギング", "家族向け"],
+    "objectID": "klcc_park_022"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1616194474627-7e6122704043?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7D",
-    "latitude": 3.1072,
-    "name": "Bukit Gasing Forest Reserve",
-    "description": "KLから：約15分（車）\n🌿 PJとKLの境界にある都会のオアシス。吊り橋や急勾配の「Killer Steps」など、短時間で本格的なハイキングが楽しめます。",
-    "transportTags": [
-      "往路: 車 / Grab / 電車",
-      "復路: 車 / Grab / 電車"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.1430,
+    "name": "Perdana Botanical Gardens",
+    "description": "KL中心部から：約10分（車）\n🌺 歴史ある広大な植物園。オーキッド・ガーデン（蘭園）やハイビスカス園、大きな湖があり、都会の喧騒を忘れて一日中散策やピクニックを楽しめます。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.6543,
-    "createdAt": 1774692095895,
-    "path": "destinations/bukit_gasing_014",
-    "tags": [
-      "ハイキング",
-      "自然",
-      "都会",
-      "吊り橋",
-      "初心者向け"
-    ],
-    "tags_en": [
-      "Hiking",
-      "Nature",
-      "City View",
-      "Suspension Bridge",
-      "Beginner Friendly"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689396
-    },
-    "objectID": "bukit_gasing_014"
+    "longitude": 101.6846,
+    "createdAt": 1774692095894,
+    "path": "destinations/perdana_botanical_023",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Perdana-Botanical-800x450.webp",
+    "availableTransportation": ["publicTransportation", "grab", "car"],
+    "tags_en": ["Botanical Garden", "Nature", "Lakeside", "History", "Picnic"],
+    "tags": ["植物園", "自然", "湖畔", "歴史", "ピクニック"],
+    "objectID": "perdana_botanical_023"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7E",
-    "latitude": 3.2166,
-    "name": "Gunung Nuang (Pangsoon)",
-    "description": "KLから：約1時間（車）\n🧗 セランゴール州最高峰。体力自慢のハイカーが集まる本格的な山。頂上まで行かなくても、麓の川沿いでBBQを楽しむグループも多いです。",
-    "transportTags": [
-      "往路: 車",
-      "復路: 車"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.1504,
+    "name": "KL Forest Eco Park",
+    "description": "KL中心部から：約5分（車）\n🚶‍♂️ KLタワーのすぐ隣にある、市内唯一の保護林。有名な吊り橋（キャノピー・ウォーク）からは、ジャングル越しに高層ビル群を眺めるユニークな体験ができます。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.8833,
-    "createdAt": 1774692095896,
-    "path": "destinations/gunung_nuang_015",
-    "tags": [
-      "本格登山",
-      "自然",
-      "最高峰",
-      "修行",
-      "川"
-    ],
-    "tags_en": [
-      "Mountain Climbing",
-      "Nature",
-      "Highest Peak",
-      "Challenging",
-      "River"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689397
-    },
-    "objectID": "gunung_nuang_015"
+    "longitude": 101.7011,
+    "createdAt": 1774692095894,
+    "path": "destinations/kl_forest_eco_park_024",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/KL-Forest-Eco-800x450.webp",
+    "availableTransportation": ["publicTransportation", "grab", "car"],
+    "tags_en": ["Forest", "Canopy Walk", "Hiking", "City Jungle", "Adventure"],
+    "tags": ["森林", "吊り橋", "ハイキング", "都会のジャングル", "冒険"],
+    "objectID": "kl_forest_eco_park_024"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7F",
-    "latitude": 3.2084,
-    "name": "Sungai Congkak Eco Park",
-    "description": "KLから：約1時間（車）\n🛶 家族連れに大人気の川遊びスポット。浅瀬が多く、子供連れでも安心して水遊びやBBQを楽しめる。癒し度満点！",
-    "transportTags": [
-      "往路: 車",
-      "復路: 車"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 2.9575,
+    "name": "Taman Saujana Hijau",
+    "description": "KL中心部から：約35分（車）\n🌲 プトラジャヤにある、ヨーロッパのような雰囲気の公園。松の木や丘陵地が広がり、他の公園とは一線を画す異国情緒あふれる景色の中でピクニックや写真撮影が楽しめます。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.8436,
-    "createdAt": 1774692095897,
-    "path": "destinations/sungai_congkak_016",
-    "tags": [
-      "川",
-      "家族向け",
-      "ピクニック",
-      "自然",
-      "BBQ"
-    ],
-    "tags_en": [
-      "River",
-      "Family Friendly",
-      "Picnic",
-      "Nature",
-      "BBQ"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689398
-    },
-    "objectID": "sungai_congkak_016"
+    "longitude": 101.6853,
+    "createdAt": 1774692095894,
+    "path": "destinations/saujana_hijau_025",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Saujana-Hijau-800x450.webp",
+    "availableTransportation": ["car", "grab"],
+    "tags_en": ["Pine Trees", "European Vibe", "Hills", "Photography", "Picnic"],
+    "tags": ["松の木", "西洋風", "丘", "写真撮影", "ピクニック"],
+    "objectID": "saujana_hijau_025"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1590333746438-28345383f6f1?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7G",
-    "latitude": 3.2381,
-    "name": "Lepoh Waterfall",
-    "description": "KLから：約1.5時間（車）\n🥾 フルランガットにある「隠れた名瀑」。約2時間のトレッキングの先にある滝は、天然のスライダーも楽しめます。静かに自然を堪能したい人向け。",
-    "transportTags": [
-      "往路: 車",
-      "復路: 車"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.1512,
+    "name": "Taman Tugu",
+    "description": "KL中心部から：約10分（車）\n🍃 高度に整備された森林散策路。初心者向けのトレイルが張り巡らされており、都会の真ん中で安全かつ手軽に本格的なジャングルウォークを体験できる人気スポットです。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.8651,
-    "createdAt": 1774692095898,
-    "path": "destinations/lepoh_waterfall_017",
-    "tags": [
-      "滝",
-      "隠れ家",
-      "トレッキング",
-      "自然",
-      "秘境"
-    ],
-    "tags_en": [
-      "Waterfall",
-      "Hidden Gem",
-      "Trekking",
-      "Nature",
-      "Unexplored"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689399
-    },
-    "objectID": "lepoh_waterfall_017"
+    "longitude": 101.6841,
+    "createdAt": 1774692095894,
+    "path": "destinations/taman_tugu_026",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Taman-Tugu-800x450.webp",
+    "availableTransportation": ["grab", "car"],
+    "tags_en": ["Forest Trail", "Eco Tourism", "Beginner Friendly", "Hiking", "Nature"],
+    "tags": ["森林トレイル", "エコツーリズム", "初心者向け", "ハイキング", "自然"],
+    "objectID": "taman_tugu_026"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7H",
-    "latitude": 3.3429,
-    "name": "Bukit Melawati",
-    "description": "KLから：約1時間（車）\n🐒 歴史ある砦が残る丘。シルバーリーフモンキーと触れ合えるほか、マラッカ海峡を一望できる夕日の名所でもあります。",
-    "transportTags": [
-      "往路: 車 / Grab",
-      "復路: 車 / Grab"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.0760,
+    "name": "Shah Alam Lake Garden",
+    "description": "KL中心部から：約30分（車）\n🦢 セランゴール州で最も歴史ある湖畔公園。ボート乗り場や水上レストランがあり、地元の人々に愛される憩いの場。夕暮れ時の散歩が特に美しくおすすめです。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.2501,
-    "createdAt": 1774692095899,
-    "path": "destinations/bukit_melawati_018",
-    "tags": [
-      "歴史",
-      "野生動物",
-      "夕日",
-      "絶景",
-      "観光"
-    ],
-    "tags_en": [
-      "History",
-      "Wildlife",
-      "Sunset",
-      "Viewpoint",
-      "Sightseeing"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689400
-    },
-    "objectID": "bukit_melawati_018"
+    "longitude": 101.5180,
+    "createdAt": 1774692095894,
+    "path": "destinations/shah_alam_lake_027",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Shah-Alam-Lake-800x450.webp",
+    "availableTransportation": ["car", "grab", "publicTransportation"],
+    "tags_en": ["Lakeside", "Boating", "Local Favorite", "Sunset", "Exercise"],
+    "tags": ["湖畔", "ボート", "ローカルに人気", "夕日", "運動"],
+    "objectID": "shah_alam_lake_027"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1621236304191-b5074872c500?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7I",
-    "latitude": 3.3283,
-    "name": "Taman Rimba Komanwel",
-    "description": "KLから：約45分（車）\n🏕 ラワンにある広大な森林公園。キャンプ場やジャングルトレッキングが充実。初心者でも手軽に「深い森」を体験できます。",
-    "transportTags": [
-      "往路: 車 / Grab",
-      "復路: 車 / Grab"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.0950,
+    "name": "Taman Botani Negara Shah Alam",
+    "description": "KL中心部から：約35分（車）\n🚵 巨大な国立農業植物園。サイクリングや本格的なトレッキングコースがあるほか、マレーシアで「四季」を体験できる温室もあり、アクティブな週末を過ごせます。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.6215,
-    "createdAt": 1774692095900,
-    "path": "destinations/rimba_komanwel_019",
-    "tags": [
-      "キャンプ",
-      "自然",
-      "森林浴",
-      "トレッキング",
-      "初心者向け"
-    ],
-    "tags_en": [
-      "Camping",
-      "Nature",
-      "Forest Bathing",
-      "Trekking",
-      "Beginner Friendly"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689401
-    },
-    "objectID": "rimba_komanwel_019"
+    "longitude": 101.5110,
+    "createdAt": 1774692095894,
+    "path": "destinations/botani_shah_alam_028",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Botani-Shah-Alam-800x450.webp",
+    "availableTransportation": ["car", "grab"],
+    "tags_en": ["Adventure", "Cycling", "Four Seasons", "Botanical", "Huge"],
+    "tags": ["アドベンチャー", "サイクリング", "四季", "植物園", "広大"],
+    "objectID": "botani_shah_alam_028"
   },
   {
-    "photoUrl": "https://images.unsplash.com/photo-1623126435978-f7b539a2b535?q=80&w=2532&auto=format&fit=crop",
-    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7J",
-    "latitude": 3.1254,
-    "name": "Saga Hill (Bukit Saga)",
-    "description": "KLから：約20分（車）\n🌳 地元のハイカーに愛される山。かなり急な斜面もありますが、頂上には手作りのハンモックや休憩所があり、独特のアットホームな雰囲気。",
-    "transportTags": [
-      "往路: 車 / Grab",
-      "復路: 車 / Grab"
-    ],
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.1432,
+    "name": "Taman Rimba Kiara",
+    "description": "KL中心部から：約20分（車）\n🌿 TTDI地区にある静かな森林公園。野鳥観察やジョギングに最適で、地元コミュニティが大切に守っている豊かな自然が残る穴場スポットです。",
     "source": "where_you_travel_sheet",
-    "longitude": 101.7854,
-    "createdAt": 1774692095901,
-    "path": "destinations/saga_hill_020",
-    "tags": [
-      "ハイキング",
-      "自然",
-      "ローカル",
-      "運動",
-      "隠れ家"
-    ],
-    "tags_en": [
-      "Hiking",
-      "Nature",
-      "Local Favorite",
-      "Exercise",
-      "Hidden Gem"
-    ],
-    "lastmodified": {
-      "_operation": "IncrementSet",
-      "value": 1774707689402
-    },
-    "objectID": "saga_hill_020"
+    "longitude": 101.6343,
+    "createdAt": 1774692095894,
+    "path": "destinations/rimba_kiara_029",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Rimba-Kiara-800x450.webp",
+    "availableTransportation": ["grab", "car", "publicTransportation"],
+    "tags_en": ["Quiet", "Bird Watching", "Jogging", "Local Gem", "Nature"],
+    "tags": ["静か", "バードウォッチング", "ジョギング", "地元の穴場", "自然"],
+    "objectID": "rimba_kiara_029"
+  },
+  {
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.2215,
+    "name": "Kepong Metropolitan Park",
+    "description": "KL中心部から：約25分（車）\n🪁 凧揚げ（カイト）のメッカとして有名な巨大な公園。大きな湖を囲むコースは夕方のランニングに最適で、週末には空一面に舞う凧の景色が楽しめます。",
+    "source": "where_you_travel_sheet",
+    "longitude": 101.6465,
+    "createdAt": 1774692095894,
+    "path": "destinations/kepong_metropolitan_030",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Kepong-Metropolitan-800x450.webp",
+    "availableTransportation": ["car", "grab"],
+    "tags_en": ["Kite Flying", "Lake", "Jogging", "Open Space", "Family Friendly"],
+    "tags": ["凧揚げ", "湖", "ジョギング", "広場", "家族向け"],
+    "objectID": "kepong_metropolitan_030"
+  },
+  {
+    "googleMapsUri": "https://maps.app.goo.gl/rWf7Z6j9Y7n3v7Y7C",
+    "latitude": 3.1040,
+    "name": "Taman Tasik Permaisuri",
+    "description": "KL中心部から：約15分（車）\n⛲ 丁寧に造園された美しい湖畔公園。高低差のある地形を活かした景色が魅力で、他の有名公園に比べて落ち着いた雰囲気の中でリラックスできます。",
+    "source": "where_you_travel_sheet",
+    "longitude": 101.7140,
+    "createdAt": 1774692095894,
+    "path": "destinations/permaisuri_lake_031",
+    "lastmodified": 1774707689395,
+    "photoUrl": "https://mytrip.my/wp-content/uploads/2025/10/Permaisuri-Lake-800x450.webp",
+    "availableTransportation": ["car", "grab", "publicTransportation"],
+    "tags_en": ["Lakeside", "Relaxing", "Scenic", "Jogging", "Garden"],
+    "tags": ["湖畔", "リラックス", "絶景", "ジョギング", "庭園"],
+    "objectID": "permaisuri_lake_031"
   }
 ]

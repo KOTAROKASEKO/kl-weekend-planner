@@ -67,6 +67,7 @@ class _WhereYouTravelScreenState extends State<WhereYouTravelScreen> {
   List<Hit> _algoliaHits = [];
   bool _algoliaLoading = false;
   String? _algoliaError;
+  bool _algoliaInitialFetchScheduled = false;
 
   /// When true (chip on), show all matching destinations.
   /// When false, only places reachable by Grab and/or public transport
@@ -76,12 +77,19 @@ class _WhereYouTravelScreenState extends State<WhereYouTravelScreen> {
   @override
   void initState() {
     super.initState();
-    final id = widget.initialDestinationObjectId?.trim();
-    if (id != null && id.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(_openDestinationFromSharedLink(id));
-      });
+    if (algoliaSearchConfigured) {
+      _algoliaLoading = true;
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_algoliaInitialFetchScheduled && algoliaSearchConfigured) {
+        _algoliaInitialFetchScheduled = true;
+        unawaited(_runAlgoliaSearch(''));
+      }
+      final id = widget.initialDestinationObjectId?.trim();
+      if (id != null && id.isNotEmpty) {
+        unawaited(_openDestinationFromSharedLink(id));
+      }
+    });
   }
 
   @override
@@ -611,7 +619,9 @@ class _WhereYouTravelScreenState extends State<WhereYouTravelScreen> {
                         children: [
                           const SizedBox(height: 12),
                           Text(
-                            '${pairs.length} result${pairs.length == 1 ? '' : 's'}',
+                            _algoliaSearchController.text.trim().isEmpty
+                                ? 'Suggested destinations'
+                                : '${pairs.length} result${pairs.length == 1 ? '' : 's'}',
                             style: Theme.of(context)
                                 .textTheme
                                 .labelMedium

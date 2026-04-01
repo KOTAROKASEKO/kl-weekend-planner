@@ -19,6 +19,20 @@ String shareDestinationDeepLink(String objectId) {
   return '$kDestinationShareBaseUrl/destination/$encoded';
 }
 
+/// Public URL for a saved trip under `users/{uid}/trips/{tripId}`.
+///
+/// Example:
+/// `https://<host>/trips/<uid>/<tripId>`
+String shareTripDeepLink({
+  required String uid,
+  required String tripId,
+}) {
+  final u = uid.trim();
+  final t = tripId.trim();
+  if (u.isEmpty || t.isEmpty) return kDestinationShareBaseUrl;
+  return '$kDestinationShareBaseUrl/trips/${Uri.encodeComponent(u)}/${Uri.encodeComponent(t)}';
+}
+
 bool _isDestinationShareHost(String host) {
   const fromEnv = String.fromEnvironment('DESTINATION_SHARE_HOST', defaultValue: '');
   if (fromEnv.trim().isNotEmpty) {

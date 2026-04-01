@@ -16,14 +16,10 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-int _checklistCount(PastTrip trip) {
-  final lists = trip.checklistByDestination;
-  if (lists == null) return 0;
-  var n = 0;
-  for (final list in lists) {
-    n += list.length;
-  }
-  return n;
+int _notesCount(PastTrip trip) {
+  final notes = trip.notesByDestination;
+  if (notes == null) return 0;
+  return notes.where((n) => n.trim().isNotEmpty).length;
 }
 
 ({String from, String to}) _routeEndpointsFromTrip(PastTrip trip) {
@@ -41,15 +37,69 @@ int _checklistCount(PastTrip trip) {
 
 class _HomeScreenState extends State<HomeScreen> {
   final List<PastTrip> _pastTrips = [];
+  bool _tripsLoading = true;
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _tripsSub;
+  StreamSubscription<User?>? _authSub;
   final Map<String, StreamSubscription<DocumentSnapshot<Map<String, dynamic>>>>
       _planFeedbackSubs = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _authSub = FirebaseAuth.instance.authStateChanges().listen((_) {
+      _subscribeTrips();
+    });
+  }
+
+  void _subscribeTrips() {
+    _tripsSub?.cancel();
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) {
+      if (mounted) {
+        setState(() {
+          _pastTrips.clear();
+          _tripsLoading = false;
+        });
+      }
+      return;
+    }
+    if (mounted) {
+      setState(() => _tripsLoading = true);
+    }
+    _tripsSub = FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
+        .collection('trips')
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .listen(
+      (snapshot) {
+        if (!mounted) return;
+        setState(() {
+          _tripsLoading = false;
+          _pastTrips
+            ..clear()
+            ..addAll(snapshot.docs.map(PastTrip.fromFirestore));
+        });
+      },
+      onError: (Object e, StackTrace st) {
+        debugPrint('HomeScreen trips query failed: $e\n$st');
+        if (!mounted) return;
+        setState(() => _tripsLoading = false);
+      },
+    );
+  }
 
   /// Shows a snackbar when the Cloud Function writes [planFeedback] (may take ~1 min).
   /// Skips trips that already had feedback when we subscribed (avoid stale popups).
   void _watchPlanFeedbackForTrip(String tripId) {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null || uid.trim().isEmpty) return;
     _planFeedbackSubs[tripId]?.cancel();
     var sawWithoutFeedback = false;
     _planFeedbackSubs[tripId] = FirebaseFirestore.instance
+        .collection('users')
+        .doc(uid)
         .collection('trips')
         .doc(tripId)
         .snapshots()
@@ -82,6 +132,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _tripsSub?.cancel();
+    _authSub?.cancel();
     for (final s in _planFeedbackSubs.values) {
       s.cancel();
     }
@@ -98,35 +150,70 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Make Travel'),
         backgroundColor: colorScheme.inversePrimary,
       ),
-      body: _pastTrips.isEmpty
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.map_outlined,
-                      size: 64,
-                      color: colorScheme.outline,
+      body: _tripsLoading
+          ? const Center(child: CircularProgressIndicator())
+          : FirebaseAuth.instance.currentUser == null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.login_outlined,
+                          size: 64,
+                          color: colorScheme.outline,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Sign in to see your trips',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Tap + and sign in to save plans. They sync across devices.',
+                          textAlign: TextAlign.center,
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Create an amazing trip plan!',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Tap + to plan a weekend trip. Your finished plans will show up here.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-            )
+                  ),
+                )
+              : _pastTrips.isEmpty
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 32),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.map_outlined,
+                              size: 64,
+                              color: colorScheme.outline,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Create an amazing trip plan!',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Tap + to plan a weekend trip. Your finished plans will show up here.',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
           : ListView.separated(
               padding: const EdgeInsets.symmetric(vertical: 8),
               itemCount: _pastTrips.length,
@@ -143,14 +230,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(trip.subtitle),
-                      if (trip.leaveAtLabel != null || _checklistCount(trip) > 0)
+                      if (trip.leaveAtLabel != null || _notesCount(trip) > 0)
                         Text(
                           [
                             if (trip.leaveAtLabel != null)
                               'Leave ${trip.leaveAtLabel}',
-                            if (_checklistCount(trip) > 0)
-                              '${_checklistCount(trip)} checklist item'
-                                  '${_checklistCount(trip) == 1 ? '' : 's'}',
+                            if (_notesCount(trip) > 0)
+                              '${_notesCount(trip)} note'
+                                  '${_notesCount(trip) == 1 ? '' : 's'}',
                           ].join(' · '),
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 color: colorScheme.onSurfaceVariant,
@@ -158,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                     ],
                   ),
-                  isThreeLine: trip.leaveAtLabel != null || _checklistCount(trip) > 0,
+                  isThreeLine: trip.leaveAtLabel != null || _notesCount(trip) > 0,
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () async {
                     final endpoints = _routeEndpointsFromTrip(trip);
@@ -170,6 +257,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           initialStops: trip.stops,
                           initialLegModes: trip.legModes,
                           initialLegLeaveAt24h: trip.legLeaveAt24h,
+                          initialNotesByDestination: trip.notesByDestination,
                           tripId: trip.id,
                         ),
                       ),
@@ -198,7 +286,6 @@ class _HomeScreenState extends State<HomeScreen> {
           );
           if (!context.mounted) return;
           if (saved != null) {
-            setState(() => _pastTrips.insert(0, saved));
             _watchPlanFeedbackForTrip(saved.id);
           }
         },
