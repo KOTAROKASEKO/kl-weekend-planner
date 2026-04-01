@@ -46,6 +46,10 @@
         "destination": "/trip.html"
       },
       {
+        "source": "/users/**",
+        "destination": "/trip.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }

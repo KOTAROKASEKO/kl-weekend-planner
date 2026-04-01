@@ -57,9 +57,26 @@
     </div>
     <script>
       (function () {
-        var m = location.pathname.match(/^\/trips?\/([^/]+)\/([^/]+)\/?$/);
-        var uid = m ? decodeURIComponent(m[1]) : "";
-        var tripId = m ? decodeURIComponent(m[2]) : "";
+        var path = location.pathname;
+        var uid = "";
+        var tripId = "";
+        var tripPath = path.match(/^\/trips?\/([^/]+)\/([^/]+)\/?$/);
+        if (tripPath) {
+          uid = decodeURIComponent(tripPath[1]);
+          tripId = decodeURIComponent(tripPath[2]);
+        } else {
+          // Backward compatibility for previously shared links:
+          // /users/<uid>/<tripId> or /users/<uid>/trips/<tripId>
+          var usersSimple = path.match(/^\/users\/([^/]+)\/([^/]+)\/?$/);
+          var usersNested = path.match(/^\/users\/([^/]+)\/trips\/([^/]+)\/?$/);
+          if (usersNested) {
+            uid = decodeURIComponent(usersNested[1]);
+            tripId = decodeURIComponent(usersNested[2]);
+          } else if (usersSimple) {
+            uid = decodeURIComponent(usersSimple[1]);
+            tripId = decodeURIComponent(usersSimple[2]);
+          }
+        }
         var appUrl =
           "maketravel://trip/" +
           encodeURIComponent(uid) +

@@ -13,6 +13,14 @@ app.get(/^\/destination(?:\/.*)?$/, (_req, res) => {
   res.sendFile(path.join(publicDir, "destination.html"));
 });
 
+// Trip share links (new + backward compatibility)
+app.get(/^\/trips?(?:\/.*)?$/, (_req, res) => {
+  res.sendFile(path.join(publicDir, "trip.html"));
+});
+app.get(/^\/users(?:\/.*)?$/, (_req, res) => {
+  res.sendFile(path.join(publicDir, "trip.html"));
+});
+
 app.use(express.static(publicDir));
 
 app.listen(port, "0.0.0.0", () => {
